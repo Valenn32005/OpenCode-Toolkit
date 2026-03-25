@@ -7,7 +7,7 @@ from datetime import datetime
 from pathlib import Path
 
 
-DEADLINE = datetime.fromisoformat("2026-03-23T12:00:00-03:00")
+DEADLINE = datetime.fromisoformat("2026-03-26T12:00:00-03:00")
 
 
 def parse_iso8601(value: str) -> datetime:
