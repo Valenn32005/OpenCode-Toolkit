@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - actividad-01
+      - actividad-02
   workflow_dispatch:
 
 concurrency:
@@ -28,18 +29,18 @@ jobs:
         uses: classroom-resources/autograding-command-grader@v1
         with:
           test-name: "Repository preflight"
-          command: "bash scripts/preflight-actividad-01.sh --allow-main"
+          command: "bash .github/classroom/run_preflight.sh"
           timeout: 5
           max-score: 80
 
-      - name: Activity 1 deadline
-        id: activity-01-deadline
+      - name: Activity deadline
+        id: activity-deadline
         uses: classroom-resources/autograding-command-grader@v1
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
-          test-name: "Activity 1 deadline"
-          command: "python3 .github/classroom/check_activity_01_deadline.py"
+          test-name: "Activity deadline"
+          command: "python3 .github/classroom/check_activity_deadline.py"
           timeout: 2
           max-score: 20
 
@@ -47,6 +48,6 @@ jobs:
         uses: github-education-resources/autograding-grading-reporter@v1
         env:
           REPOSITORY-PREFLIGHT_RESULTS: "${{ steps.repository-preflight.outputs.result }}"
-          ACTIVITY-01-DEADLINE_RESULTS: "${{ steps.activity-01-deadline.outputs.result }}"
+          ACTIVITY-DEADLINE_RESULTS: "${{ steps.activity-deadline.outputs.result }}"
         with:
-          runners: repository-preflight,activity-01-deadline
+          runners: repository-preflight,activity-deadline

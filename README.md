@@ -27,7 +27,7 @@ Cada estudiante trabaja principalmente en `entregas/` y `.opencode/skills/`.
 - Copia `.litellm-api-key.example` a `.litellm-api-key` y pega ahi tu API key personal de LiteLLM que se envió por correo electrónico.
 - No subas `.litellm-api-key` al repositorio.
 - Cada actividad publicada en `actividades/` define su evidencia esperada en `entregas/`.
-- Los skills de cada estudiantee deben vivir en `.opencode/skills/<nombre-del-skill>/SKILL.md`.
+- Los skills de cada estudiante deben vivir en `.opencode/skills/<nombre-del-skill>/SKILL.md`.
 - Antes de hacer push, ejecuta el script de preflight que indique la actividad.
 
 ## Feedback
@@ -35,3 +35,15 @@ Cada estudiante trabaja principalmente en `entregas/` y `.opencode/skills/`.
 GitHub Classroom crea un pull request especial titulado `Feedback` para que los docentes dejen comentarios sobre el trabajo y las entregas.
 
 Ese pull request no debe cerrarse. En repositorios recien creados suele aparecer como `#1`, pero la referencia estable es el titulo del PR: `Feedback`.
+
+## Actualizaciones de los docentes
+
+Cuando los docentes publiquen una actualizacion tecnica, de enunciado o una nueva actividad, el cambio entrara primero en `main`.
+
+La operatoria esperada es:
+
+- los docentes abren y mergean el PR docente de actualizacion hacia `main`;
+- luego anuncian por Slack que hay cambios nuevos disponibles;
+- cada estudiante debe traer esos cambios desde `main` a su rama de trabajo antes de continuar.
+
+Los docentes no van a empujar cambios directamente sobre la rama de trabajo del estudiante.
