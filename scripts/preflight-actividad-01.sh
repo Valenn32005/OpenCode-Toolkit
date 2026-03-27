@@ -8,6 +8,9 @@ if [[ "${1:-}" == "--allow-main" ]]; then
 fi
 
 current_branch="$(git branch --show-current)"
+if [[ -z "$current_branch" && -n "${GITHUB_REF_NAME:-}" ]]; then
+  current_branch="$GITHUB_REF_NAME"
+fi
 run_activity_checks=1
 
 if [[ -z "$current_branch" ]]; then

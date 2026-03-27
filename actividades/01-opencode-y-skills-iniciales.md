@@ -5,7 +5,7 @@
 En esta actividad vas a:
 
 1. instalar OpenCode;
-2. usar la configuracion del repositorio provista por la catedra;
+2. usar la configuracion del repositorio provista por los docentes;
 3. crear dos skills reutilizables;
 4. probarlos sobre insumos concretos;
 5. dejar evidencia de uso real.
@@ -27,11 +27,12 @@ En esta actividad vas a:
 - No trabajes directamente sobre `main`.
 - Cuando termines, mergea tu propio PR `actividad-01` a `main`.
 - No cierres el pull request `Feedback`; ese PR queda abierto durante toda la cursada.
-- Fecha limite: lunes 23 de marzo de 2026 a las 12:00 ART.
+- Fecha limite: jueves 26 de marzo de 2026 a las 12:00 ART.
 - Para esta actividad, la entrega valida es el contenido que quede mergeado en `main` a traves del PR `actividad-01`.
 - Se toma como valida la fecha y hora del ultimo push recibido por GitHub para el ultimo commit que luego quede mergeado en `main` a traves del PR `actividad-01`.
 - Antes de hacer push, ejecuta `./scripts/preflight-actividad-01.sh`.
 - No uses push como mecanismo de prueba del pipeline.
+- Si los docentes anuncian por Slack una actualizacion mergeada en `main`, trae esos cambios desde `main` a tu rama `actividad-01` antes de seguir trabajando. Esto aplica tanto a correcciones como a nuevas actividades.
 
 ## Referencias
 
@@ -89,7 +90,7 @@ Usa este insumo para probarlo:
 
 - `actividades/insumos/2026-03-12-meeting-arranque-is1.md`
 
-Cada skill debe probarse como minimo con el insumo provisto por la catedra.
+Cada skill debe probarse como minimo con el insumo provisto por los docentes.
 Opcionalmente, podes agregar insumos propios para iterar y mejorar el skill.
 
 Entrega esperada:
@@ -138,7 +139,7 @@ Usa este insumo para probarlo:
 
 - `actividades/insumos/caso-turnos-biblioteca.md`
 
-Cada skill debe probarse como minimo con el insumo provisto por la catedra.
+Cada skill debe probarse como minimo con el insumo provisto por los docentes.
 Opcionalmente, podes agregar insumos propios para iterar y mejorar el skill.
 
 Entrega esperada:
