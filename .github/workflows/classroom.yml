@@ -6,6 +6,8 @@ on:
       - main
       - actividad-01
       - actividad-02
+      - codex/*
+      - staff/sync-*
   workflow_dispatch:
 
 concurrency:

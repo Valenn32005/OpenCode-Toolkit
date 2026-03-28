@@ -2,15 +2,23 @@
 
 set -euo pipefail
 
-test -f README.md
-test -f AGENTS.md
-test -f opencode.json
-test -f .litellm-api-key.example
-test -f actividades/README.md
-test -f actividades/02-interesados-e-historias-de-dominio.md
-test -f actividades/insumos/entrevista-biblioteca-desgrabada.md
-test -f actividades/insumos/notas-observacion-biblioteca.md
-test -f entregas/README.md
-test -d .opencode/skills
-test -f scripts/preflight-actividad-01.sh
-test -f scripts/preflight-actividad-02.sh
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_root="$(cd "$script_dir/../.." && pwd)"
+
+# shellcheck source=.github/classroom/check_utils.sh
+source "$script_dir/check_utils.sh"
+
+cd "$repo_root"
+
+require_file README.md
+require_file AGENTS.md
+require_file opencode.json
+require_file .litellm-api-key.example
+require_file actividades/README.md
+require_file actividades/02-interesados-e-historias-de-dominio.md
+require_file actividades/insumos/entrevista-biblioteca-desgrabada.md
+require_file actividades/insumos/notas-observacion-biblioteca.md
+require_file entregas/README.md
+require_dir .opencode/skills
+require_file scripts/preflight-actividad-01.sh
+require_file scripts/preflight-actividad-02.sh
