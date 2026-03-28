@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+
+title Onion Model - Sistema de Reservas de Biblioteca
+
+rectangle "Wider Environment" as WE {
+    actor "Seguridad" as Seguridad
+    actor "Sistemas de\nla facultad" as Sistemas
+    actor "Coordinación\nde carrera" as Coordinacion
+}
+
+rectangle "Containing System" as CS {
+    actor "Becarios" as Becarios
+    actor "Docentes" as Docentes
+    actor "Secretaría\nacadémica" as Secretaria
+}
+
+rectangle "Our System" as OS {
+    actor "Estudiantes" as Estudiantes
+    actor "Personal de\nmostrador" as Mostrador
+    actor "Coordinación\nde biblioteca" as Coordinacion_Biblioteca
+}
+
+note bottom of WE: Actores periféricos\no indirectos
+note bottom of CS: Actores operativos\ncon interacción limitada
+note bottom of OS: Núcleo central\ndel sistema
+
+@enduml
