@@ -1,10 +1,15 @@
 # Actividad 01 - Evidencia.
 
-## Entorno
+## Entorno de prueba
 
 - Sistema operativo: macOS 26.3.1
 - Version de OpenCode: 1.2.27
 - Editor/IDE usado: VSCode 1.105.1
+
+## Proveedores usados
+- Probe las skills utilizando github copilot con Claude Haiku 4.5.
+- Corregi todos los errores de mis skills con github copilot y luego de darme OK al utilizar: ./scripts/preflight-actividad-02.sh
+- Probe mis skills con Opencode dado por la catedra.
 
 ## Skills creados
 
@@ -18,7 +23,7 @@
    - Función: Permite reconstruir un escenario de trabajo a partir de notas desordenadas y generar una historia de dominio clara, acotada, reutilizable y representada de forma pictográfica.
    - salida: `entregas/historias-dominio/`
 
-## Sesion compartida
+## Sesión compartida
 
 - Link a la sesión compartida utilizada para probar los skills: 
 
@@ -39,9 +44,7 @@
 ### modelar-historia-dominio
 - Probado con `caso-turnos-biblioteca.md` con el mensaje:
   - "usar skill modelar-historia-dominio con actividades/insumos/notas-observacion-biblioteca.md respetando los Criterios de calidad"
-
 - No se probo con insumos propios.
-
 - Se definió el enfoque en un único escenario (flujo principal / happy path).
 - Se incorporó formato obligatorio de pasos: Actor — acción — objeto.
 - Se limitaron actores, objetos y cantidad de pasos.
@@ -50,9 +53,3 @@
 - Se definió el uso de DomainStory-PlantUML como formato de salida.
 - Se ajusto con criterios de calidad.
 - Salida generada: `entregas/historias-dominio/`
-
-### Extra
-
-- Probe las skills utilizando github copilot con Claude Haiku 4.5.
-- Corregi todos los errores de mis skills con github copilot y luego de darme OK al utilizar: ./scripts/preflight-actividad-02.sh
-- Probe mis skills con Opencode dado por la catedra.
