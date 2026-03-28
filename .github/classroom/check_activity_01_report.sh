@@ -2,8 +2,14 @@
 
 set -euo pipefail
 
-test -f entregas/actividad-01.md
-grep -Fq '## Entorno' entregas/actividad-01.md
-grep -Fq '## Skills creados' entregas/actividad-01.md
-grep -Fq '## Sesion compartida' entregas/actividad-01.md
-grep -Fq '## Iteraciones realizadas' entregas/actividad-01.md
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_root="$(cd "$script_dir/../.." && pwd)"
+
+cd "$repo_root"
+
+python3 .github/classroom/check_markdown_sections.py \
+  entregas/actividad-01.md \
+  '## Entorno' \
+  '## Skills creados' \
+  '## Sesion compartida' \
+  '## Iteraciones realizadas'

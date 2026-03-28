@@ -3,8 +3,38 @@
 set -euo pipefail
 
 allow_main=0
-if [[ "${1:-}" == "--allow-main" ]]; then
-  allow_main=1
+debug=0
+
+usage() {
+  printf 'Uso: %s [--allow-main] [--debug]\n' "$0" >&2
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --allow-main)
+      allow_main=1
+      ;;
+    --debug)
+      debug=1
+      ;;
+    *)
+      usage
+      exit 1
+      ;;
+  esac
+  shift
+done
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+repo_root="$(cd "$script_dir/.." && pwd)"
+
+cd "$repo_root"
+
+# shellcheck source=.github/classroom/check_utils.sh
+source "$repo_root/.github/classroom/check_utils.sh"
+
+if [[ "$debug" -eq 1 ]]; then
+  set -x
 fi
 
 current_branch="$(git branch --show-current)"
@@ -27,17 +57,39 @@ if [[ "$current_branch" != "actividad-01" ]]; then
   fi
 fi
 
-bash .github/classroom/check_required_files.sh
-bash .github/classroom/check_forbidden_files.sh
-bash .github/classroom/check_agents_contract.sh
-bash .github/classroom/check_feedback_guidance.sh
-python3 .github/classroom/check_opencode_config.py
+run_check "verificar archivos docentes requeridos" bash .github/classroom/check_required_files.sh
+run_check "verificar archivos prohibidos" bash .github/classroom/check_forbidden_files.sh
+run_check "verificar contrato de AGENTS.md" bash .github/classroom/check_agents_contract.sh
+run_check "verificar guía del PR Feedback" bash .github/classroom/check_feedback_guidance.sh
+run_check "verificar configuración de OpenCode" python3 .github/classroom/check_opencode_config.py
 
 if [[ "$run_activity_checks" -eq 1 ]]; then
-  python3 .github/classroom/check_skill_file.py .opencode/skills/armar-minuta/SKILL.md armar-minuta entregas/minutas/ meet- decisiones pendientes
-  python3 .github/classroom/check_skill_file.py .opencode/skills/preparar-entrevista/SKILL.md preparar-entrevista entregas/entrevistas/ preguntas abiertas preguntas acotadas preguntas cerradas plan de entrevista
-  python3 .github/classroom/check_activity_01_outputs.py
-  bash .github/classroom/check_activity_01_report.sh
+  run_check \
+    "verificar skill armar-minuta" \
+    python3 .github/classroom/check_skill_file.py \
+    .opencode/skills/armar-minuta/SKILL.md \
+    armar-minuta \
+    entregas/minutas/ \
+    meet- \
+    decisiones \
+    pendientes
+  run_check \
+    "verificar skill preparar-entrevista" \
+    python3 .github/classroom/check_skill_file.py \
+    .opencode/skills/preparar-entrevista/SKILL.md \
+    preparar-entrevista \
+    entregas/entrevistas/ \
+    preguntas \
+    abiertas \
+    preguntas \
+    acotadas \
+    preguntas \
+    cerradas \
+    plan \
+    de \
+    entrevista
+  run_check "verificar entregables de actividad-01" python3 .github/classroom/check_activity_01_outputs.py
+  run_check "verificar reporte de actividad-01" bash .github/classroom/check_activity_01_report.sh
 fi
 
 printf 'Preflight de actividad-01: OK\n'
