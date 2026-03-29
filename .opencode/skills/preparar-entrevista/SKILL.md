@@ -24,6 +24,29 @@ Preparar una entrevista para comprender necesidades reales, distinguiendo proble
 - Generar un archivo de salida con este nombre: AAAA-MM-DD-preparacion-entrevista-<tema>.md
 - El <tema> debe ser breve y estar sin espacios en minúsculas, ej: turnos-biblioteca.
 
+## Reglas de naming (OBLIGATORIAS)
+
+- Reemplazar AAAA-MM-DD por:
+  - la fecha del insumo si está disponible
+  - si no hay fecha clara → usar la fecha actual
+
+- Reemplazar <tema> por:
+  - un identificador corto del contenido del insumo
+  - en minúsculas
+  - sin espacios
+  - usar guiones si hace falta (ej: turnos-biblioteca, prestamos-libros)
+
+- PROHIBIDO:
+  - dejar "AAAA-MM-DD" sin reemplazar
+  - dejar "<tema>"
+  - usar espacios en el nombre del archivo
+  - usar nombres genéricos como "entrevista" o "tema"
+
+- El nombre final del archivo debe ser consistente con el contenido.
+
+Ejemplo válido:
+2026-03-12-preparacion-entrevista-turnos-biblioteca.md
+
 ## Formato de salida
 
 - Guardar el archivo en: entregas/entrevistas/

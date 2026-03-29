@@ -20,6 +20,13 @@ case "$current_branch" in
     bash .github/classroom/check_feedback_guidance.sh
     python3 .github/classroom/check_opencode_config.py
     ;;
+  codex/*|staff/sync-*)
+    bash .github/classroom/check_required_files.sh
+    bash .github/classroom/check_forbidden_files.sh
+    bash .github/classroom/check_agents_contract.sh
+    bash .github/classroom/check_feedback_guidance.sh
+    python3 .github/classroom/check_opencode_config.py
+    ;;
   actividad-01)
     bash scripts/preflight-actividad-01.sh
     ;;

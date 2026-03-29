@@ -26,13 +26,15 @@
 
 ## Sesión compartida
 
-- Link a la sesión compartida utilizada para probar los skills: 
+- Link a la sesión compartida utilizada para probar la skill mapear-interesados-onion: https://opncd.ai/share/nnjsUYJ7
+
+- Link a la sesión compartida utilizada para probar la skill modelar-historia-dominio: https://opncd.ai/share/m40TEv6M
 
 ## Iteraciones realizadas
 
 ### mapear-interesados-onion
 - Probado con `entrevista-biblioteca-desgrabada.md` con el mensaje:
-  - "usar skill mapear-interesados-onion con actividades/insumos/entrevista-biblioteca-desgrabada.md respetando los Criterios de calidad"
+  - "usar skill mapear-interesados-onion con actividades/insumos/entrevista-biblioteca-desgrabada.md respetando los Criterios de calidad e incluir las secciones del markdown"
 - No se probo con insumos propios.
 - Se agregó estructura clara para el registro de interesados (tabla con identificador, nombre, capa, relación, justificación y estado).
 - Se incorporó clasificación en capas para el modelo del Onion Model: Our System, Containing System, Wider Environment.
@@ -44,7 +46,7 @@
 
 ### modelar-historia-dominio
 - Probado con `caso-turnos-biblioteca.md` con el mensaje:
-  - "usar skill modelar-historia-dominio con actividades/insumos/notas-observacion-biblioteca.md respetando los Criterios de calidad"
+  - "usar skill modelar-historia-dominio con actividades/insumos/notas-observacion-biblioteca.md respetando los Criterios de calidad e incluir las secciones del markdown"
 - No se probo con insumos propios.
 - Se definió el enfoque en un único escenario (flujo principal / happy path).
 - Se incorporó formato obligatorio de pasos: Actor — acción — objeto.
@@ -54,3 +56,4 @@
 - Se definió el uso de DomainStory-PlantUML como formato de salida.
 - Se ajusto con criterios de calidad.
 - Salida generada: `entregas/historias-dominio/`
+

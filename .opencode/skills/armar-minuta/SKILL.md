@@ -24,6 +24,29 @@ Transformar notas crudas de una reunión en una minuta clara, ordenada y reutili
 - El <tema> debe ser breve y estar sin espacios y en minúsculas, ej: minuta-is1
 - Incluir las secciones Dudas e Ideas solo si hay contenido relevante en las notas.
 
+## Reglas de naming (OBLIGATORIAS)
+
+- Reemplazar AAAA-MM-DD por:
+  - la fecha identificada en las notas de la reunión
+  - si no hay fecha clara → usar la fecha actual
+
+- Reemplazar <tema> por:
+  - un identificador corto del contenido de la reunión
+  - en minúsculas
+  - sin espacios
+  - usar guiones si hace falta (ej: arranque-is1, turnos-biblioteca)
+
+- PROHIBIDO:
+  - dejar "AAAA-MM-DD" sin reemplazar
+  - dejar "<tema>"
+  - usar espacios en el nombre del archivo
+  - usar nombres genéricos como "reunion", "minuta" o "tema"
+
+- El nombre final del archivo debe ser consistente con el contenido de la reunión.
+
+Ejemplo válido:
+2026-03-12-meet-arranque-is1.md
+
 ## Formato de salida
 
 - Guardar el archivo en: entregas/minutas/
