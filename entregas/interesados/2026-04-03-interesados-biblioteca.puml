@@ -1,0 +1,29 @@
+@startuml
+
+rectangle "Wider Environment" {
+
+  rectangle "Containing System" {
+
+    rectangle "Our System" {
+      rectangle "Sistema de reservas y préstamos de biblioteca" as Sistema
+
+      rectangle "Usuario 1: Paula"
+      rectangle "Usuario 2: Estudiantes"
+      rectangle "Usuario 3: Docentes"
+      rectangle "Usuario 4: Coordinación académica"
+      rectangle "Usuario 5: Secretaría académica"
+      rectangle "Usuario 6: Seguridad"
+      rectangle "Usuario 7: Becarios"
+      rectangle "Usuario 8: Coordinación de carrera"
+      rectangle "Usuario 9: Otros usuarios"
+    }
+
+    rectangle "Actor CS: Sistemas de la facultad"
+    rectangle "Actor CS: Secretaría administrativa"
+  }
+
+  rectangle "Actor WE 1"
+  rectangle "Actor WE 2"
+}
+
+@enduml

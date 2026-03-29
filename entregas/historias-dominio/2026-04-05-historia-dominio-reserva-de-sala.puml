@@ -1,0 +1,28 @@
+@startuml
+
+!define Person(x) actor x
+!define System(x) rectangle x
+!define Rel(x,y) x -> y : 
+
+Person(Estudiante)
+Person(Personal)
+Person(Docente)
+Person(Coordinador)
+Person(Seguridad)
+
+System(Sala)
+System(Planilla)
+System(Mail)
+System(Cuaderno)
+System(Libro)
+
+Estudiante -> Planilla : consulta disponibilidad
+Planilla -> Personal : chequeo reservas
+Estudiante -> Sala : pide sala
+Personal -> Sala : consulta si está libre
+Docente -> Sala : pide sala para grupo
+Coordinador -> Sala : valida reserva
+Seguridad -> Sala : verifica acceso
+Estudiante -> Libro : retira libro
+
+@enduml
