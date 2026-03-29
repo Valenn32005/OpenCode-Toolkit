@@ -3,36 +3,35 @@
 ![Onion Model](2026-04-03-interesados-biblioteca.png)
 
 ## Sistema analizado
-Sistema de reservas y préstamos de biblioteca.
+Biblioteca y sus operaciones de reservas, préstamos, y consultas.
 
 ## Criterio de capas
-- Our System: Usuarios del sistema de biblioteca.
-- Containing System: Coordinadores, seguridad, y sistemas de la facultad.
-- Wider Environment: Regulaciones externas y cambios institucionales.
+- Our System: Paula, mostrador, docentes, estudiantes
+- Containing System: coordinación de biblioteca, seguridad, secretaría académica
+- Wider Environment: sistemas de la facultad, becarios
 
 ## Resumen del modelo
-Identificación de interesados en el sistema de biblioteca, cómo se relacionan e interacciones operativas, destacando prioridades y problemas comunes que afectan funcionamiento adecuado.
+La biblioteca enfrenta problemas de reservas y comunicación entre sus operadores, afectando el servicio.
 
 ## Registro de interesados
 
-| ID | Interesado                | Capa                   | Relación con el sistema                     | Justificación                                                   | Estado    |
-|----|--------------------------|-----------------------|-----------------------------------------------|----------------------------------------------------------------|-----------|
-| 1  | Paula                    | Our System            | Coordina las reservas y préstamos.           | Es la responsable de administración del sistema.               | Explícito |
-| 2  | Estudiantes              | Our System            | Realizan reservas de salas y préstamos.      | Se mencionan como usuarios frecuentes del sistema.             | Explícito |
-| 3  | Docentes                 | Our System            | Piden reservas de salas.                       | Intervienen en el uso de salas para actividades educativas.     | Explícito |
-| 4  | Coordinación académica   | Containing System      | Solicitan salas para apoyo y tutorías.        | Se identifican como pertinentes a la gestión de espacios.        | Explícito |
-| 5  | Secretaría académica     | Containing System      | Interactúa con la biblioteca para reservas.   | Su rol es crucial para la programación académica y gestión.     | Explícito |
-| 6  | Seguridad                | Containing System      | Llama cuando hay problemas de acceso.        | Su rol es clave para el mantenimiento del orden.                | Explícito |
-| 7  | Sistemas de la facultad  | Containing System      | Intervienen solo si hay problemas técnicos.  | Solo son relevantes al final del proceso.                        | Inferido  |
-| 8  | Becarios                 | Our System            | Ayudan en el mostrador y consultas.          | Apoyan la gestión operativa.                                   | Inferido  |
-| 9  | Coordinación de carrera   | Containing System      | Pregunta sobre disponibilidad ocasional.      | Se involucran en la gestión de reservas.                       | Inferido  |
-| 10 | Regulaciones externas     | Wider Environment      | Afectan el uso de espacios y datos personales.| Influye en las políticas de uso y regulaciones.                | Inferido  |
-| 11 | Otros usuarios           | Wider Environment      | Pueden ser personas que preguntan consultas. | Pueden tener necesidades específicas que se deben considerar.    | Dudoso    |
-| 12 | Secretaría administrativa  | Containing System      | Relacionada con la auxiliar de biblioteca.    | No siempre está clara su implicación en el proceso.            | Dudoso    | 
+| ID | Interesado                 | Capa               | Relación con el sistema                               | Justificación                                        | Estado   |
+|----|----------------------------|--------------------|------------------------------------------------------|----------------------------------------------------|----------|
+| 1  | Paula                      | Our System         | Coordina las operaciones de la biblioteca             | Usuario principal en gestión de reservas             | Explícito|
+| 2  | Mostrador                  | Our System         | Atiende las consultas y reservas                       | Crucial para el servicio de atención                 | Explícito|
+| 3  | Estudiantes                | Our System         | Solicitan reservas y libros                            | Actores principales con necesidades de servicio     | Explícito|
+| 4  | Docentes                   | Our System         | Reservan espacios para actividades                      | Utilizan las instalaciones de forma regular         | Explícito|
+| 5  | Coordinación de biblioteca  | Containing System  | Supervisa operaciones de la biblioteca               | Asegura el cumplimiento de normas y procedimientos   | Explícito|
+| 6  | Seguridad                  | Containing System  | Gestiona el uso seguro de las instalaciones            | Asegura el orden y la seguridad                       | Explícito|
+| 7  | Secretaría académica       | Containing System  | Requiere espacios para tutorías                        | Facilita el apoyo académico mediante reservas        | Explícito|
+| 8  | Sistemas de la facultad    | Wider Environment   | Interviene en integración de sistemas                  | No participa activamente, pero puede afectar procesos| Inferido |
+| 9  | Becarios                   | Wider Environment   | Ayudan en el mostrador y en la gestión de reservas     | Proporcionan soporte adicional en operaciones        | Inferido |
+| 10 | Reglamentos internos        | Wider Environment   | Definen las normas de uso de espacios                  | Regulan el acceso y uso de las instalaciones          | Inferido |
+| 11 | Autoridades                | Wider Environment   | Pueden influir en la gestión de recursos                | Impactan las decisiones administrativas               | Dudoso   |
+| 12 | Otros usuarios (agrupaciones)| Wider Environment | Reservan para actividades específicas                   | Varían según reglamentación                          | Dudoso   |
 
 ## Cobertura faltante
-- No se consideraron todas las partes interesadas de manera exhaustiva y algunas dudas sobre quiénes son los usuarios directos.
+- Se necesita más claridad en las interacciones entre todos los interesados y sus prioridades.
 
 ## Próximas acciones
-- Revisar los criterios de priorización en el uso de espacios. 
-- Consultar si hay más información sobre los reglamentos para apoyar mejor la gestión.
+- Validar las justificaciones con los interesados mencionados y ajustar según sea necesario.
