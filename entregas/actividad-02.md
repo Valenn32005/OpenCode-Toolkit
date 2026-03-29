@@ -1,4 +1,4 @@
-# Actividad 01 - Evidencia.
+# Actividad 02 - Evidencia.
 
 ## Entorno de prueba
 
@@ -7,6 +7,7 @@
 - Editor/IDE usado: VSCode 1.105.1
 
 ## Proveedores usados
+
 - Probe las skills utilizando github copilot con Claude Haiku 4.5.
 - Corregi todos los errores de mis skills con github copilot y luego de darme OK al utilizar: ./scripts/preflight-actividad-02.sh
 - Probe mis skills con Opencode dado por la catedra.
@@ -33,8 +34,8 @@
 - Probado con `entrevista-biblioteca-desgrabada.md` con el mensaje:
   - "usar skill mapear-interesados-onion con actividades/insumos/entrevista-biblioteca-desgrabada.md respetando los Criterios de calidad"
 - No se probo con insumos propios.
-- Se agregó estructura clara para el registro de interesados (tabla con identificador, capa, relación, justificación y estado).
-- Se incorporó clasificación en capas del Onion Model: Our System, Containing System, Wider Environment.
+- Se agregó estructura clara para el registro de interesados (tabla con identificador, nombre, capa, relación, justificación y estado).
+- Se incorporó clasificación en capas para el modelo del Onion Model: Our System, Containing System, Wider Environment.
 - Se agregó control para evitar duplicados y solapamientos.
 - Se limitó la cantidad de interesados y la longitud de las justificaciones.
 - Se reforzó la distinción entre interesados explícitos, inferidos y dudosos.
