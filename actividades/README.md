@@ -13,3 +13,4 @@ Cada actividad debe indicar:
 
 - `01-opencode-y-skills-iniciales.md`
 - `02-interesados-e-historias-de-dominio.md`
+- `03-historias-trazables-y-features-1-a-1.md`
