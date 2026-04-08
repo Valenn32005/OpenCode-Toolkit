@@ -12,7 +12,7 @@ Cada estudiante trabaja durante toda la cursada sobre su propio repositorio deri
 - `actividades/`: enunciados y material publicado por los docentes.
 - `entregas/`: evidencia entregada por cada estudiante.
 - `.opencode/skills/`: skills creados por cada estudiante para reutilizar en otras actividades.
-- `scripts/preflight-actividad-01.sh`: validacion local recomendada antes de hacer push.
+- `scripts/preflight-actividad-*.sh`: validaciones locales recomendadas antes de hacer push según la actividad.
 - `.github/workflows/`: validaciones automaticas del repositorio.
 
 ## Regla de trabajo
