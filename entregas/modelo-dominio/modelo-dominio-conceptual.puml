@@ -1,0 +1,13 @@
+@startuml
+class Estudiante {
+  idEstudiante
+}
+class PersonalBiblioteca {
+}
+class Turno {
+  fechaHora
+  recurso
+}
+Estudiante "1..*" -- "*" Turno : Reserva
+PersonalBiblioteca "1..*" -- "*" Turno : Gestiona
+@enduml
