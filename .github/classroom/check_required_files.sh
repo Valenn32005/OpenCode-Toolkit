@@ -35,12 +35,15 @@ require_file .github/classroom/check_activity_03_outputs.py
 require_file .github/classroom/check_activity_03_report.sh
 require_file .github/classroom/check_activity_04_outputs.py
 require_file .github/classroom/check_activity_04_report.sh
+require_file .github/classroom/check_activity_05_outputs.py
+require_file .github/classroom/check_activity_05_report.sh
 require_file .github/classroom/run_preflight.sh
 require_file actividades/README.md
 require_file actividades/01-opencode-y-skills-iniciales.md
 require_file actividades/03-historias-trazables-y-features-1-a-1.md
 require_file actividades/02-interesados-e-historias-de-dominio.md
 require_file actividades/04-modelo-dominio-conceptual.md
+require_file actividades/05-arquitectura-backend-documental.md
 require_file actividades/insumos/2026-03-12-meeting-arranque-is1.md
 require_file actividades/insumos/caso-turnos-biblioteca.md
 require_file actividades/insumos/entrevista-biblioteca-desgrabada.md
@@ -52,3 +55,4 @@ require_file scripts/preflight-actividad-01.sh
 require_file scripts/preflight-actividad-02.sh
 require_file scripts/preflight-actividad-03.sh
 require_file scripts/preflight-actividad-04.sh
+require_file scripts/preflight-actividad-05.sh

@@ -47,7 +47,7 @@ def find_feature_files(features_dir: Path) -> list[Path]:
 
 
 def require_story_traceability(text: str) -> None:
-    evidence_tokens = ("RF-", "RN-", "RNF-", "entrevista", "minuta", "observacion", "historia de dominio")
+    evidence_tokens = ("RF-", "RN-", "RNF-", "entrevista", "minuta", "observacion", "observación", "historia de dominio")
     lowered = text.lower()
     if "HU-" not in text:
         fail("historias-usuario.md must include story IDs with prefix HU-")
@@ -67,14 +67,21 @@ def require_prioritized_feature_mapping(backlog_text: str, feature_paths: list[P
     missing = [history_id for history_id in prioritized_ids if history_id not in feature_ids]
     if missing:
         fail(
-            "each prioritized story must have a matching feature file; missing: "
+            "cada historia priorizada debe tener un archivo `.feature` correspondiente; faltan: "
             + ", ".join(f"{history_id}.feature" for history_id in missing)
+        )
+
+    extra = sorted(feature_id for feature_id in {path.stem for path in feature_paths} if feature_id not in set(prioritized_ids))
+    if extra:
+        fail(
+            "cada archivo `.feature` debe corresponder a una historia priorizada; sobran: "
+            + ", ".join(f"{feature_id}.feature" for feature_id in extra)
         )
 
     refs = set(FEATURE_REF_RE.findall(prioritized_section))
     for history_id in prioritized_ids:
         if f"{history_id}.feature" not in refs:
-            fail(f"## Historias priorizadas must reference {history_id}.feature")
+            fail(f"## Historias priorizadas debe referenciar {history_id}.feature")
 
 
 def require_feature_file(path: Path) -> None:

@@ -39,6 +39,9 @@ case "$current_branch" in
   actividad-04)
     bash scripts/preflight-actividad-04.sh
     ;;
+  actividad-05)
+    bash scripts/preflight-actividad-05.sh
+    ;;
   *)
     echo "Rama no soportada por el workflow de classroom: $current_branch" >&2
     exit 1
