@@ -13,6 +13,7 @@ DEADLINES = {
     "refs/heads/actividad-03": datetime.fromisoformat("2026-04-13T12:00:00-03:00"),
     "refs/heads/actividad-04": datetime.fromisoformat("2026-04-20T12:00:00-03:00"),
     "refs/heads/actividad-05": datetime.fromisoformat("2026-05-04T12:00:00-03:00"),
+    "refs/heads/actividad-06": datetime.fromisoformat("2026-05-11T12:00:00-03:00"),
 }
 
 
