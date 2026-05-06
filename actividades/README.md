@@ -16,3 +16,4 @@ Cada actividad debe indicar:
 - `03-historias-trazables-y-features-1-a-1.md`
 - `04-modelo-dominio-conceptual.md`
 - `05-arquitectura-backend-documental.md`
+- `06-diseno-codificacion-pruebas.md`
