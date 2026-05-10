@@ -1,9 +1,10 @@
 # language: es
-Característica: Health del scaffold
-  Para verificar que el proyecto base ejecuta Gradle, Spring Boot, Cucumber y JUnit
-  Como docente o estudiante
-  Quiero un escenario ejecutable mínimo
+Característica: Consultar turnos disponibles
+  Como estudiante
+  Quiero consultar turnos disponibles por día y franja
+  Para elegir una franja válida
 
-  Escenario: El backend responde ok
-    Cuando consulto el endpoint de health
-    Entonces recibo una respuesta ok
+  Escenario: Ver turnos habilitados para un día
+    Dado que existen turnos disponibles para el día "martes"
+    Cuando consulto la agenda de turnos
+    Entonces veo solo las franjas habilitadas
