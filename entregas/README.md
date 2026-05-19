@@ -22,6 +22,9 @@ Convenciones iniciales de las primeras actividades:
 - `entregas/lab-bdd/`
 - `entregas/lab-bdd/docs/mapa-arquitectura.md`
 - `entregas/actividad-06.md`
+- `entregas/actividad-07.md`
+- `entregas/modelo-er/modelo-er.md`
+- `entregas/insumos/actividad-07/`
 
 El directorio `entregas/lab-bdd/` de la Actividad 6 ya viene con un scaffold tecnico funcional de Gradle + Spring Boot + Cucumber + JUnit. La persona estudiante lo usa como base y reemplaza la demo por una unica feature priorizada.
 

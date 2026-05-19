@@ -1,35 +1,53 @@
+# Mapa de arquitectura a BDD
+
 ## Feature elegida
-HU-01: Como estudiante, quiero consultar turnos disponibles por día y franja para elegir una franja válida.
+
+- `HU-01`: Health del scaffold.
+- Fuente: `entregas/lab-bdd/src/test/resources/features/HU-01.feature`.
 
 ## Arquitectura de partida
-La implementación en `entregas/lab-bdd/` reutiliza y materializa la arquitectura definida en la Actividad 5, sin introducir una arquitectura nueva. Los paquetes y clases en `src/main/java/` representan la traducción concreta de dicha arquitectura.
-Referencia: entregas/arquitectura/arquitectura-backend.md
-Referencia: entregas/arquitectura/adr-001-recorte-backend.md
-Referencia: entregas/arquitectura/c4-componentes.md
+
+- El scaffold materializa una arquitectura simple por capas: `controller`, `service`, `domain` y `repository`.
+- La Actividad 5 pide explicitar responsabilidades por capa. Si en esa actividad se usaron otros nombres, la equivalencia debe quedar escrita antes de codificar.
+- La referencia documental sigue siendo `entregas/arquitectura/arquitectura-backend.md`, `entregas/arquitectura/adr-001-recorte-backend.md` y `entregas/arquitectura/c4-componentes.md`.
 
 ## Mapeo a codigo
-El `TurnoService` actúa como el 'service' dentro de la arquitectura de la Actividad 5, conteniendo la lógica de negocio para la consulta de turnos. No hay un 'controller' explícito ya que la interacción es directa desde los `@When` de Cucumber, que simulan la consulta.
+
+| Rol | Clase o paquete sugerido | Responsabilidad |
+| --- | --- | --- |
+| Controller | `ar.edu.fiuba.is1.labbdd.controller.HealthController` | expone el caso de uso por HTTP |
+| Service | `ar.edu.fiuba.is1.labbdd.service.HealthService` | valida la respuesta del repositorio y decide el estado final |
+| Domain | `ar.edu.fiuba.is1.labbdd.domain.HealthResponse` | representa la respuesta observable del endpoint |
+| Repository | `ar.edu.fiuba.is1.labbdd.repository.HealthRepository` | devuelve el estado base en memoria |
 
 ## Archivos creados
-- `entregas/lab-bdd/src/main/java/ar/edu/fiuba/is1/labbdd/service/TurnoService.java`
-- `entregas/lab-bdd/src/test/java/ar/edu/fiuba/is1/labbdd/bdd/TurnoSteps.java`
-- `entregas/lab-bdd/src/test/java/ar/edu/fiuba/is1/labbdd/service/TurnoServiceTest.java`
-- `entregas/lab-bdd/src/test/resources/features/HU-01.feature`
+
+- `src/main/java/ar/edu/fiuba/is1/labbdd/LabBddApplication.java`
+- `src/main/java/ar/edu/fiuba/is1/labbdd/controller/HealthController.java`
+- `src/main/java/ar/edu/fiuba/is1/labbdd/domain/HealthResponse.java`
+- `src/main/java/ar/edu/fiuba/is1/labbdd/repository/HealthRepository.java`
+- `src/main/java/ar/edu/fiuba/is1/labbdd/service/HealthService.java`
+- `src/test/java/ar/edu/fiuba/is1/labbdd/bdd/CucumberIT.java`
+- `src/test/java/ar/edu/fiuba/is1/labbdd/bdd/CucumberSpringConfiguration.java`
+- `src/test/java/ar/edu/fiuba/is1/labbdd/bdd/HealthSteps.java`
+- `src/test/java/ar/edu/fiuba/is1/labbdd/service/HealthServiceTest.java`
 
 ## Secuencia de implementacion
-1. Eliminación de las clases y tests demo del scaffold.
-2. Sustitución del archivo de feature demo por `HU-01.feature`.
-3. Creación del `TurnoService` para contener la lógica de consulta de turnos.
-4. Implementación de `TurnoSteps` para conectar la feature BDD con el `TurnoService`.
-5. Creación del `TurnoServiceTest` para testear la lógica de negocio del `TurnoService` de forma unitaria.
+
+1. Levantar el scaffold y verificar que `./gradlew check` funciona sin tocar el setup tecnico.
+2. Elegir una sola `HU-*.feature` priorizada del backlog y reemplazar la demo por esa historia.
+3. Ajustar `controller`, `service`, `domain` y `repository` para materializar la arquitectura de la Actividad 5.
+4. Completar los step definitions en español para el flujo observable.
+5. Agregar o ajustar un test unitario aislado para una regla interna de `service` o `domain`.
 
 ## Steps y tests
-Cucumber valida el comportamiento funcional end-to-end de la consulta de turnos. El `TurnoSteps` conecta los escenarios BDD con el `TurnoService` para obtener los turnos disponibles. El test unitario `TurnoServiceTest` valida que la regla interna de `TurnoService` de devolver turnos solo para el día martes funciona correctamente. Este test unitario no duplica los escenarios BDD, ya que se enfoca en una regla de negocio específica del servicio, mientras que Cucumber valida el flujo completo de la característica.
+
+- Cucumber valida el comportamiento observable del endpoint REST y la integración del scaffold.
+- El test unitario valida una regla interna de negocio o de validación dentro de `service` o `domain`.
+- No deben duplicar exactamente el mismo check: el escenario BDD mira el flujo completo y el unit test mira la regla aislada.
 
 ## Riesgos y dudas
-- Si la lógica de selección de días en `TurnoService` se vuelve más compleja, podría requerir un `TurnoRepository` dedicado o un `Domain` más rico.
-- La simulación de turnos disponibles es mínima, un sistema real necesitaría una persistencia o un origen de datos más robusto.
 
-Referencia de modelo de dominio: entregas/modelo-dominio/modelo-dominio-conceptual.md
-Referencia de modelo de dominio PlantUML: entregas/modelo-dominio/modelo-dominio-conceptual.puml
-Entrada narrativa primaria utilizada: actividades/insumos/caso-turnos-biblioteca.md
+- Si la arquitectura elegida en la Actividad 5 no usa estos nombres, escribir primero la equivalencia y luego el mapeo a clases.
+- No mezclar dos historias en el mismo lab.
+- Si una regla no se puede aislar en el controller, moverla a `service` o `domain` antes de testearla.

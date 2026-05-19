@@ -10,6 +10,7 @@ on:
       - actividad-04
       - actividad-05
       - actividad-06
+      - actividad-07
       - codex/*
       - staff/sync-*
   workflow_dispatch:
