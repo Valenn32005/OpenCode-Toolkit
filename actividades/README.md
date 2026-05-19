@@ -17,3 +17,4 @@ Cada actividad debe indicar:
 - `04-modelo-dominio-conceptual.md`
 - `05-arquitectura-backend-documental.md`
 - `06-diseno-codificacion-pruebas.md`
+- `07-modelo-er-desde-modelo-dominio.md`
