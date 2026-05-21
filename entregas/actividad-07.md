@@ -28,11 +28,12 @@
 
 ### derivar-modelo-er
 
-Se ejecutó el skill con el prompt detallado arriba. El modelo generado incluye tipos de dato explícitos por columna (string, datetime) en la tabla `## Atributos y tipos` y en el bloque Mermaid, sin usar tipos técnicos como uuid o SQL.
+Se ejecutó el skill con el prompt detallado abajo. El modelo generado incluye tipos de dato explícitos por columna (string, datetime) en la tabla `## Atributos y tipos` y en el bloque Mermaid, sin usar tipos técnicos como uuid o SQL.
 
 Los actores humanos del dominio (Estudiante y Bibliotecario) no fueron descartados por su rol. Ambos fueron evaluados como entidades fuertes dado que poseen identidad propia y atributos persistentes evidenciados en las historias de usuario y en caso-turnos-biblioteca.md.
 
 - Probado con el mensaje:
+
 """
 Usá el skill `derivar-modelo-er` para derivar un modelo Entidad–Relación (DER)
 a partir del modelo de dominio conceptual del sistema de turnos de biblioteca.
