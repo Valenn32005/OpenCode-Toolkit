@@ -12,7 +12,6 @@ python3 .github/classroom/check_markdown_sections.py \
   '## Entorno de prueba' \
   '## Proveedores usados' \
   '## Skill creado' \
-  '## Sesion compartida' \
   '## Iteraciones realizadas'
 
 python3 - <<'PY'
@@ -28,6 +27,14 @@ def section(text: str, title: str) -> str | None:
     if match is None:
         return None
     return match.group(1).strip()
+
+
+def section_any(text: str, titles: tuple[str, ...]) -> str | None:
+    for title in titles:
+        content = section(text, title)
+        if content is not None:
+            return content
+    return None
 
 
 text = Path("entregas/actividad-07.md").read_text(encoding="utf-8")
@@ -46,10 +53,10 @@ if not any(token in skill for token in ["derivar-modelo-er", ".opencode/skills/"
     issues.append("`entregas/actividad-07.md` deberia referenciar el skill creado y donde quedo guardado.")
 if not any(token in skill for token in ["tipo de dato", "tipos de dato"]):
     issues.append("`entregas/actividad-07.md` deberia dejar claro que el modelo ER explicita tipos de dato por columna.")
-if not any(token in skill for token in ["actor", "entidad fuerte", "estudiante"]):
-    issues.append("`entregas/actividad-07.md` deberia explicar que no se excluyeron actores humanos por defecto.")
+if not any(token in skill for token in ["interesado", "entidad fuerte", "estudiante"]):
+    issues.append("`entregas/actividad-07.md` deberia explicar que no se excluyeron interesados por defecto.")
 
-sesion = section(text, "Sesion compartida") or ""
+sesion = section_any(text, ("Sesion compartida", "Sesión compartida")) or ""
 if not re.search(r"https?://", sesion):
     issues.append("`entregas/actividad-07.md` deberia incluir un enlace compartido de la sesion.")
 

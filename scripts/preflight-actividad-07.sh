@@ -74,7 +74,7 @@ if [[ "$run_activity_checks" -eq 1 ]]; then
     mermaid \
     erdiagram \
     tipo de dato \
-    actores humanos \
+    interesados \
     entidad fuerte \
     entidades persistentes \
     relaciones y cardinalidades \
