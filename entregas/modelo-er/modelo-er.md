@@ -51,9 +51,6 @@ Derivación del modelo ER para el sistema de turnos de biblioteca, basado en el 
 - ¿Existe atributo de duración del turno? No se evidencia en fuentes.
 
 ```mermaid
-Quedaría así:
-
-```mermaid
 erDiagram
 ESTUDIANTE{
     string idEstudiante PK
