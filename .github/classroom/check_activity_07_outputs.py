@@ -13,7 +13,22 @@ FEATURE_RE = re.compile(r"HU-\d+\.feature")
 PRIMARY_INPUT_RE = re.compile(
     r"actividades/insumos/(caso-turnos-biblioteca\.md|entrevista-biblioteca-desgrabada\.md|notas-observacion-biblioteca\.md)"
 )
-TECHNICAL_VOCAB = {"controller", "service", "repository", "dto", "api", "endpoint", "screen", "ui", "sql", "schema"}
+TECHNICAL_VOCAB_RE = re.compile(r"\b(?:controller|service|repository|dto|api|endpoint|screen|ui|sql|schema)\b", re.IGNORECASE)
+ENTITY_REF_RE = r'(?:"[^"\n]+"|[^\s{}\[\]:]+)(?:\s+\[[^\]\n]+\])?(?:::[^\s:]+(?:,[^\s:]+)*)?'
+MERMAID_CARDINALITY_RE = r"(?:\|o|\|\||}o|}\||o\||o\{|\|\{|one or zero|zero or one|one or more|one or many|many\(1\)|1\+|zero or more|zero or many|many\(0\)|0\+|only one|1)"
+ENTITY_DEF_RE = re.compile(rf"(?m)^\s*{ENTITY_REF_RE}\s*\{{\s*$")
+MERMAID_RELATIONSHIP_RE = re.compile(
+    rf"(?m)^\s*{ENTITY_REF_RE}\s+{MERMAID_CARDINALITY_RE}\s*(?:--|\.\.|to|optionally to)\s*{MERMAID_CARDINALITY_RE}\s+{ENTITY_REF_RE}(?:\s*:\s*.+)?\s*$",
+    re.IGNORECASE,
+)
+CARDINALITY_TABLE_RE = re.compile(
+    r"(?:0\.\.[*n]|1\.\.[*n]|0\.\.1|1\.\.1|1:n|n:m|1 a muchos|muchos a muchos)",
+    re.IGNORECASE,
+)
+CROWFOOT_CARDINALITY_RE = re.compile(
+    r"(?:\\?\|o|\\?\|\\?\||}o|}\\?\|)\s*(?:--|\.\.|to|optionally to)\s*(?:o\\?\||\\?\|\\?\||o\{|\\?\|\{)",
+    re.IGNORECASE,
+)
 
 
 def fail(message: str) -> None:
@@ -124,8 +139,7 @@ def require_relationships_section(text: str) -> None:
         fail("## Relaciones y cardinalidades must expose origen, relacion, cardinalidad, destino and evidencia visible")
     if len(rows) < 1:
         fail("## Relaciones y cardinalidades must describe at least one relationship")
-    lowered = section.lower()
-    if not any(token in lowered for token in ("0..*", "1..*", "0..1", "1..1", "1:n", "n:m", "1 a muchos", "muchos a muchos")):
+    if CARDINALITY_TABLE_RE.search(section) is None and CROWFOOT_CARDINALITY_RE.search(section) is None:
         fail("## Relaciones y cardinalidades must make cardinalities visible")
 
 
@@ -163,7 +177,7 @@ def require_traceability_section(text: str) -> None:
 
 
 def require_mermaid_block(text: str) -> None:
-    pattern = re.compile(r"(?ms)```mermaid\s*(.*?)\s*```")
+    pattern = re.compile(r"(?msi)```mermaid\s*(.*?)\s*```")
     blocks = [block.strip() for block in pattern.findall(text)]
     er_blocks: list[str] = []
     for block in blocks:
@@ -174,17 +188,15 @@ def require_mermaid_block(text: str) -> None:
         fail("modelo-er.md must include a Mermaid `erDiagram` block")
 
     block = er_blocks[0]
-    compact = re.sub(r"\s+", "", block)
-    entity_defs = re.findall(r"(?m)^[A-Za-z0-9_]+\{$", block)
-    if len(entity_defs) < 2:
+    if len(ENTITY_DEF_RE.findall(block)) < 2:
         fail("Mermaid ER block must define at least two entities")
-    if "||--" not in compact and "o{" not in compact and "}|" not in compact:
+    if MERMAID_RELATIONSHIP_RE.search(block) is None:
         fail("Mermaid ER block must include at least one relationship")
     if "pk" not in block.lower() or "fk" not in block.lower():
         fail("Mermaid ER block must make PK and FK visible")
     if not any(token in block.lower() for token in ("string", "int", "integer", "date", "datetime", "timestamp", "boolean", "decimal", "uuid")):
         fail("Mermaid ER block must include explicit data types")
-    if any(token in block.lower() for token in TECHNICAL_VOCAB):
+    if TECHNICAL_VOCAB_RE.search(block):
         fail("Mermaid ER block must stay conceptual and avoid technical vocabulary")
 
 
