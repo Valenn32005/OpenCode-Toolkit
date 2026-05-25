@@ -18,3 +18,4 @@ Cada actividad debe indicar:
 - `05-arquitectura-backend-documental.md`
 - `06-diseno-codificacion-pruebas.md`
 - `07-modelo-er-desde-modelo-dominio.md`
+- `08-comando-ralph.md`

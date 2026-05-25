@@ -20,6 +20,7 @@ Cada estudiante trabaja durante toda la cursada sobre su propio repositorio deri
 Los docentes controlan el contenido de `AGENTS.md`, `opencode.json`, `actividades/` y `.github/`.
 
 Cada estudiante trabaja principalmente en `entregas/` y `.opencode/skills/`.
+Cuando una actividad pida un custom command de OpenCode, el entregable va en `.opencode/commands/` y no en `.opencode/skills/`.
 
 ## Convencion general
 
