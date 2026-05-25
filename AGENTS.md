@@ -9,6 +9,7 @@ Este repositorio ya fue inicializado y configurado.
 - No modificar `opencode.json`.
 - No modificar archivos en `actividades/` ni `.github/`.
 - Crear skills nuevos dentro de `.opencode/skills/`.
+- Cuando una actividad pida un custom command de OpenCode, crearlo en `.opencode/commands/` y no convertirlo en skill.
 - Guardar entregas y evidencia en `entregas/`.
 
 ## Criterio general

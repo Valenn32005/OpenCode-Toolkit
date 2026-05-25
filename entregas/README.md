@@ -25,6 +25,11 @@ Convenciones iniciales de las primeras actividades:
 - `entregas/actividad-07.md`
 - `entregas/modelo-er/modelo-er.md`
 - `entregas/insumos/actividad-07/`
+- `entregas/actividad-08.md`
+- `entregas/ralph/ralph-goal.md`
+- `entregas/ralph/ralph-plan.md`
+- `entregas/ralph/ralph-status.md`
+- `entregas/insumos/actividad-08/`
 
 El directorio `entregas/lab-bdd/` de la Actividad 6 ya viene con un scaffold tecnico funcional de Gradle + Spring Boot + Cucumber + JUnit. La persona estudiante lo usa como base y reemplaza la demo por una unica feature priorizada.
 
@@ -46,3 +51,5 @@ Ejemplos:
 - `entregas/insumos/actividad-04/`
 - `entregas/insumos/actividad-05/`
 - `entregas/insumos/actividad-06/`
+- `entregas/insumos/actividad-07/`
+- `entregas/insumos/actividad-08/`
