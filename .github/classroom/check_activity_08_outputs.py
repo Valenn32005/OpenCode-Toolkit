@@ -162,7 +162,7 @@ def require_activity_report() -> None:
         "## Archivos persistentes",
         "## Loop manual ejecutado",
         "## Validación realizada",
-        "## Sesion compartida",
+        "## Sesión compartida",
         "## Iteraciones realizadas",
     ):
         require_heading(text, heading, path=str(REPORT_PATH))

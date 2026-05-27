@@ -78,7 +78,7 @@ if len(list_items) < 2:
 if "modelo-er.md" not in iteraciones.lower():
     issues.append("`entregas/actividad-08.md` should mention the recommended first iteration target.")
 
-sesion = section(text, "Sesion compartida") or section(text, "Sesión compartida") or ""
+sesion = section(text, "Sesión compartida") or ""
 if not re.search(r"https?://", sesion):
     issues.append("`entregas/actividad-08.md` should include a shared session link.")
 
