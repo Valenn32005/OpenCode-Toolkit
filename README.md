@@ -1,50 +1,114 @@
-# FIUBA IS1 2026 1C - Actividades
+# 🤖 OpenCode Toolkit
 
-Repositorio base para la assignment individual `actividades` de GitHub Classroom.
+Colección de **skills reutilizables y comandos personalizados para OpenCode**, desarrollada durante la cursada de Ingeniería en Informática en la **Universidad de Buenos Aires (FIUBA)**.
 
-Cada estudiante trabaja durante toda la cursada sobre su propio repositorio derivado de este repositorio base. Los docentes publican enunciados y actualizaciones desde este repositorio base; los estudiantes entregan evidencia y construyen skills reutilizables sobre su copia.
+El objetivo del proyecto es crear herramientas que permitan **estructurar, automatizar y reutilizar conocimientos y flujos de trabajo** relacionados con distintas etapas del desarrollo de software.
 
-## Estructura
+---
 
-- `AGENTS.md`: instrucciones fijas de los docentes para trabajar en este repositorio.
-- `opencode.json`: configuracion común de OpenCode para el curso.
-- `.litellm-api-key.example`: plantilla local para configurar la API key personal de LiteLLM para cada estudiante.
-- `actividades/`: enunciados y material publicado por los docentes.
-- `entregas/`: evidencia entregada por cada estudiante.
-- `.opencode/skills/`: skills creados por cada estudiante para reutilizar en otras actividades.
-- `scripts/preflight-actividad-*.sh`: validaciones locales recomendadas antes de hacer push según la actividad.
-- `.github/workflows/`: validaciones automaticas del repositorio.
+## 🚀 ¿Qué contiene?
 
-## Regla de trabajo
+El repositorio incluye una colección de skills especializados y un comando personalizado para OpenCode.
 
-Los docentes controlan el contenido de `AGENTS.md`, `opencode.json`, `actividades/` y `.github/`.
+### 🧩 Skills
 
-Cada estudiante trabaja principalmente en `entregas/` y `.opencode/skills/`.
-Cuando una actividad pida un custom command de OpenCode, el entregable va en `.opencode/commands/` y no en `.opencode/skills/`.
+Los skills desarrollados abarcan distintas etapas del análisis, diseño y desarrollo de software:
 
-## Convencion general
+| Skill                          | Descripción                                              |
+| ------------------------------ | -------------------------------------------------------- |
+| `mapear-interesados-onion`     | Mapeo de interesados utilizando el enfoque Onion         |
+| `disenar-arquitectura-backend` | Diseño y estructuración de arquitecturas backend         |
+| `modelar-historia-dominio`     | Modelado de historias y elementos del dominio            |
+| `derivar-modelo-er`            | Derivación de modelos entidad-relación                   |
+| `derivar-historias-y-features` | Transformación de requerimientos en historias y features |
+| `preparar-entrevista`          | Preparación y estructuración de entrevistas              |
+| `armar-minuta`                 | Generación y organización de minutas                     |
+| `modelar-dominio-conceptual`   | Modelado conceptual del dominio                          |
+| `implementar-feature-bdd`      | Implementación de funcionalidades siguiendo BDD          |
 
-- No ejecutar el comando `/init`: este repositorio ya viene inicializado.
-- Copia `.litellm-api-key.example` a `.litellm-api-key` y pega ahi tu API key personal de LiteLLM que se envió por correo electrónico.
-- No subas `.litellm-api-key` al repositorio.
-- Cada actividad publicada en `actividades/` define su evidencia esperada en `entregas/`.
-- Los skills de cada estudiante deben vivir en `.opencode/skills/<nombre-del-skill>/SKILL.md`.
-- Antes de hacer push, ejecuta el script de preflight que indique la actividad.
+### ⚙️ Custom Command
 
-## Feedback
+El proyecto también incluye:
 
-GitHub Classroom crea un pull request especial titulado `Feedback` para que los docentes dejen comentarios sobre el trabajo y las entregas.
+```text
+ralph
+```
 
-Ese pull request no debe cerrarse. En repositorios recien creados suele aparecer como `#1`, pero la referencia estable es el titulo del PR: `Feedback`.
+un comando personalizado para extender el flujo de trabajo de OpenCode y automatizar tareas dentro del proceso de desarrollo.
 
-## Actualizaciones de los docentes
+---
 
-Cuando los docentes publiquen una actualizacion tecnica, de enunciado o una nueva actividad, el cambio entrara primero en `main`.
+## 🛠️ Tecnologías y herramientas
 
-La operatoria esperada es:
+* **OpenCode**
+* **Markdown**
+* **Node.js / npm**
+* **Git**
+* **GitHub**
 
-- los docentes abren y mergean el PR docente de actualizacion hacia `main`;
-- luego anuncian por Slack que hay cambios nuevos disponibles;
-- cada estudiante debe traer esos cambios desde `main` a su rama de trabajo antes de continuar.
+---
 
-Los docentes no van a empujar cambios directamente sobre la rama de trabajo del estudiante.
+## 📚 Contexto académico
+
+Proyecto desarrollado individualmente durante la cursada de:
+
+**Universidad de Buenos Aires**
+**Facultad de Ingeniería**
+**Ingeniería en Informática**
+**Primer cuatrimestre de 2026**
+
+El repositorio forma parte de las actividades prácticas de la materia y fue desarrollado utilizando GitHub Classroom.
+
+---
+
+## 🎯 Objetivos
+
+* Crear herramientas reutilizables para asistentes de desarrollo.
+* Automatizar tareas frecuentes del proceso de desarrollo de software.
+* Estructurar conocimiento mediante skills especializados.
+* Facilitar la reutilización de procesos y metodologías.
+* Experimentar con herramientas basadas en agentes de desarrollo.
+
+---
+
+## 📁 Estructura
+
+```text
+.
+├── actividades/
+│   └── Enunciados y material de la cursada
+│
+├── entregas/
+│   └── Evidencias de las actividades realizadas
+│
+├── .opencode/
+│   ├── commands/
+│   │   └── ralph.md
+│   │
+│   └── skills/
+│       ├── armar-minuta/
+│       ├── derivar-historias-y-features/
+│       ├── derivar-modelo-er/
+│       ├── disenar-arquitectura-backend/
+│       ├── implementar-feature-bdd/
+│       ├── mapear-interesados-onion/
+│       ├── modelar-dominio-conceptual/
+│       ├── modelar-historia-dominio/
+│       └── preparar-entrevista/
+│
+└── README.md
+```
+
+---
+
+## 👨‍💻 Autor
+
+**Valentino García Vazquez**
+
+Estudiante de Ingeniería en Informática — **UBA (FIUBA)**
+
+🔗 [GitHub](https://github.com/Valenn32005) · [LinkedIn](https://www.linkedin.com/in/valentino-garcia-vazquez-08808b375)
+
+---
+
+> Proyecto académico enfocado en la creación de herramientas reutilizables para mejorar y automatizar flujos de desarrollo mediante OpenCode.
